@@ -278,7 +278,7 @@ function renderPassengerDetails() {
     <div class="flow-heading">
       <p class="flow-eyebrow">Step 2 of 3</p>
       <h2>Complete your details</h2>
-      <p>Enter the details for each passenger on this booking.</p>
+      <p>Only one passenger's details are needed for this booking.</p>
     </div>
     <section class="trip-summary" aria-label="Trip summary">
       <div class="summary-title"><h3>Trip summary</h3><span>${booking.tripType === "round-trip" ? "Round trip" : "One way"}</span></div>
@@ -292,16 +292,15 @@ function renderPassengerDetails() {
     </section>
     <form class="passenger-form">
       <div class="passenger-forms">
-        ${Array.from({ length: booking.passengers }, (_, index) => `
-          <fieldset class="passenger-card">
-            <legend>Passenger ${index + 1}${booking.passengers === 1 ? "" : ` · Seat ${booking.legs[0].selected[index]}`}</legend>
-            <label>Full name<input name="name-${index}" autocomplete="name" required></label>
-            <label>ID / Passport number<input name="id-${index}" autocomplete="off" required></label>
-            <label>Email address<input name="email-${index}" type="email" autocomplete="email" required></label>
-            <label>Phone number<input name="phone-${index}" type="tel" autocomplete="tel" required></label>
-            <label>Passenger type<select name="type-${index}"><option>Adult</option></select></label>
-            <label>Special request <span class="optional">(optional)</span><textarea name="request-${index}" rows="2" placeholder="Any assistance or requests?"></textarea></label>
-          </fieldset>`).join("")}
+        <fieldset class="passenger-card">
+          <legend>Booking contact</legend>
+          <label>Full name<input name="name" autocomplete="name" required></label>
+          <label>ID / Passport number<input name="id" autocomplete="off" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+          <label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label>Passenger type<select name="type"><option>Adult</option></select></label>
+          <label>Special request <span class="optional">(optional)</span><textarea name="request" rows="2" placeholder="Any assistance or requests?"></textarea></label>
+        </fieldset>
       </div>
       <p class="booking-message-inline" role="status"></p>
       <div class="details-actions">
@@ -322,16 +321,14 @@ function renderPassengerDetails() {
 }
 
 function confirmBooking(formData) {
-  const passengerDetails = Array.from({ length: booking.passengers }, (_, index) => ({
-    name: formData.get(`name-${index}`).trim(),
-    id: formData.get(`id-${index}`).trim(),
-    email: formData.get(`email-${index}`).trim(),
-    phone: formData.get(`phone-${index}`).trim(),
-    type: formData.get(`type-${index}`),
-    request: formData.get(`request-${index}`).trim(),
-    departureSeat: booking.legs[0].selected[index],
-    returnSeat: booking.legs[1] ? booking.legs[1].selected[index] : ""
-  }));
+  const bookingContact = {
+    name: formData.get("name").trim(),
+    id: formData.get("id").trim(),
+    email: formData.get("email").trim(),
+    phone: formData.get("phone").trim(),
+    type: formData.get("type"),
+    request: formData.get("request").trim()
+  };
   const message = [
     "Hello Ena Coach, I would like to confirm my bus booking.",
     "",
@@ -344,16 +341,13 @@ function confirmBooking(formData) {
     `Total: ${money(booking.fare * booking.passengers * booking.legs.length)}`,
     `Seats: ${booking.legs.map((leg, index) => `${index === 0 ? "Departure" : "Return"} (${leg.selected.join(", ")})`).join("; ")}`,
     "",
-    "Passenger details:",
-    ...passengerDetails.flatMap((passenger, index) => [
-      `${index + 1}. ${passenger.name}`,
-      `   ID / Passport: ${passenger.id}`,
-      `   Type: ${passenger.type}`,
-      `   Phone: ${passenger.phone}`,
-      `   Email: ${passenger.email}`,
-      `   Seats: Departure ${passenger.departureSeat}${passenger.returnSeat ? `, Return ${passenger.returnSeat}` : ""}`,
-      `   Special request: ${passenger.request || "None"}`
-    ]),
+    "Booking contact:",
+    `Name: ${bookingContact.name}`,
+    `ID / Passport: ${bookingContact.id}`,
+    `Type: ${bookingContact.type}`,
+    `Phone: ${bookingContact.phone}`,
+    `Email: ${bookingContact.email}`,
+    `Special request: ${bookingContact.request || "None"}`,
     "",
     booking.fareIsOfficial
       ? "Seat availability is randomized for this demo; please confirm the seats."
