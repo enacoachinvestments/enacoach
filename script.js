@@ -10,6 +10,9 @@ const detailsStep = document.querySelector("#details-step");
 const progressSteps = [...document.querySelectorAll(".booking-progress span")];
 const passengerInput = document.querySelector("#passengers");
 const WHATSAPP_NUMBER = "254752086744";
+const COACH_ROWS = 9;
+const COACH_ROW_SEATS = ["A", "B", "C", "D", "E"];
+const COACH_REAR_ROW_SEATS = ["A", "B", "C", "D", "E", "F"];
 const nairobiStops = [
   "Busia",
   "Sirare",
@@ -120,10 +123,14 @@ function shuffle(items) {
 
 function makeLeg(from, to, date) {
   const seats = [];
-  for (let row = 1; row <= 12; row += 1) {
-    for (const letter of ["A", "B", "C", "D"]) {
+  for (let row = 1; row <= COACH_ROWS; row += 1) {
+    for (const letter of COACH_ROW_SEATS) {
       seats.push({ id: `${row}${letter}`, reserved: false });
     }
+  }
+  const rearRow = COACH_ROWS + 1;
+  for (const letter of COACH_REAR_ROW_SEATS) {
+    seats.push({ id: `${rearRow}${letter}`, reserved: false });
   }
   shuffle(seats).slice(0, 9).forEach((seat) => {
     seat.reserved = true;
@@ -198,16 +205,23 @@ function renderSeats() {
         <span><i class="legend-seat selected"></i>Selected</span>
       </div>
       <div class="coach-cabin">
-        <div class="coach-front"><span>FRONT</span><span class="driver-label">DRIVER</span></div>
+        <div class="coach-front"><span>FRONT</span><span class="driver-label">DRIVER</span><span class="door-label">ENTRY DOOR</span></div>
+        <p class="coach-layout-note">3 + 2 seating · ${COACH_ROWS * COACH_ROW_SEATS.length + COACH_REAR_ROW_SEATS.length} seats</p>
         <div class="seat-rows">
-          ${Array.from({ length: 12 }, (_, index) => {
+          ${Array.from({ length: COACH_ROWS }, (_, index) => {
             const row = index + 1;
             return `<div class="seat-row"><span class="row-number">${row}</span>
-              ${["A", "B"].map((letter) => seatButton(leg, row, letter)).join("")}
+              ${COACH_ROW_SEATS.slice(0, 3).map((letter) => seatButton(leg, `${row}${letter}`, letter)).join("")}
               <span class="aisle" aria-hidden="true"></span>
-              ${["C", "D"].map((letter) => seatButton(leg, row, letter)).join("")}
+              ${COACH_ROW_SEATS.slice(3).map((letter) => seatButton(leg, `${row}${letter}`, letter)).join("")}
             </div>`;
           }).join("")}
+          <div class="rear-bench">
+            <span class="rear-bench-label">REAR BENCH</span>
+            <div class="seat-row rear-bench-row"><span class="row-number">${COACH_ROWS + 1}</span>
+              ${COACH_REAR_ROW_SEATS.map((letter) => seatButton(leg, `${COACH_ROWS + 1}${letter}`, letter)).join("")}
+            </div>
+          </div>
         </div>
       </div>`;
     layout.querySelectorAll(".seat-button:not(:disabled)").forEach((button) => {
@@ -216,8 +230,7 @@ function renderSeats() {
     updateSeatStatus();
   }
 
-  function seatButton(leg, row, letter) {
-    const id = `${row}${letter}`;
+  function seatButton(leg, id, letter) {
     const seat = leg.seats.find((item) => item.id === id);
     const selected = leg.selected.includes(id);
     const state = seat.reserved ? "reserved" : selected ? "selected" : "available";
