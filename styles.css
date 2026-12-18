@@ -244,8 +244,9 @@ a { color: inherit; text-decoration: none; }
 .legend-seat { width: 18px; height: 18px; border: 1px solid #d5d6e0; border-radius: 5px; background: #fff; }
 .legend-seat.reserved { background: #e7e7ec; border-color: #e7e7ec; }
 .legend-seat.selected { background: var(--blue); border-color: var(--blue); }
-.aircraft { width: min(360px, 100%); margin: 0 auto; border: 2px solid #dfe0e9; border-bottom: 0; border-radius: 48% 48% 0 0 / 18% 18% 0 0; padding: 20px 20px 16px; background: linear-gradient(90deg, #f8f8fb, #fff 20%, #fff 80%, #f8f8fb); }
-.aircraft-front { width: 68%; margin: 0 auto 15px; padding: 7px 12px; border: 1px solid #e5e5ed; border-radius: 20px 20px 8px 8px; display: flex; justify-content: space-between; color: #8b8b99; font-size: 10px; font-weight: 900; letter-spacing: 1px; }
+.coach-cabin { width: min(360px, 100%); margin: 0 auto; border: 2px solid #dfe0e9; border-radius: 16px; padding: 18px 20px 16px; background: linear-gradient(90deg, #f8f8fb, #fff 16%, #fff 84%, #f8f8fb); }
+.coach-front { margin: 0 0 15px; padding: 9px 12px; border: 1px solid #e5e5ed; border-radius: 10px; display: flex; justify-content: space-between; color: #8b8b99; font-size: 10px; font-weight: 900; letter-spacing: 1px; }
+.driver-label { color: var(--blue); }
 .seat-rows { display: grid; gap: 6px; }
 .seat-row { display: grid; grid-template-columns: 22px 1fr 1fr 20px 1fr 1fr; gap: 7px; align-items: center; }
 .row-number { color: #9293a0; text-align: center; font-size: 10px; }
@@ -488,7 +489,7 @@ footer { background: #f7f7fa; }
   .seat-route { align-items: flex-start; flex-direction: column; gap: 4px; }
   .seat-route strong { font-size: 16px; }
   .seat-legend { gap: 12px; font-size: 11px; }
-  .aircraft { padding: 16px 9px 12px; }
+  .coach-cabin { padding: 14px 9px 12px; border-radius: 12px; }
   .seat-row { grid-template-columns: 17px 1fr 1fr 12px 1fr 1fr; gap: 5px; }
   .seat-button { min-width: 0; height: 29px; }
   .seat-footer { grid-template-columns: 1fr auto; gap: 10px; }

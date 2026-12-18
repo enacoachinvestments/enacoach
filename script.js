@@ -69,7 +69,7 @@ function shuffle(items) {
 
 function makeLeg(from, to, date) {
   const seats = [];
-  for (let row = 1; row <= 16; row += 1) {
+  for (let row = 1; row <= 12; row += 1) {
     for (const letter of ["A", "B", "C", "D"]) {
       seats.push({ id: `${row}${letter}`, reserved: false });
     }
@@ -108,7 +108,7 @@ function renderSeats() {
     <div class="flow-heading">
       <p class="flow-eyebrow">Step 1 of 3</p>
       <h2>Choose your seats</h2>
-      <p>Select ${booking.passengers} seat${booking.passengers === 1 ? "" : "s"} for each journey. Seat availability and fares are sample estimates until live flight data and official prices are connected.</p>
+      <p>Select ${booking.passengers} seat${booking.passengers === 1 ? "" : "s"} for each journey. Seat availability and fares are sample estimates until live bus data and official prices are connected.</p>
     </div>
     <div class="seat-leg-tabs" role="tablist" aria-label="Journey">
       ${booking.legs.map((leg, index) => `
@@ -142,10 +142,10 @@ function renderSeats() {
         <span><i class="legend-seat reserved"></i>Reserved</span>
         <span><i class="legend-seat selected"></i>Selected</span>
       </div>
-      <div class="aircraft">
-        <div class="aircraft-front"><span>FRONT</span><span class="cockpit-shape">NOSE</span></div>
+      <div class="coach-cabin">
+        <div class="coach-front"><span>FRONT</span><span class="driver-label">DRIVER</span></div>
         <div class="seat-rows">
-          ${Array.from({ length: 16 }, (_, index) => {
+          ${Array.from({ length: 12 }, (_, index) => {
             const row = index + 1;
             return `<div class="seat-row"><span class="row-number">${row}</span>
               ${["A", "B"].map((letter) => seatButton(leg, row, letter)).join("")}
@@ -265,7 +265,7 @@ function confirmBooking(formData) {
     returnSeat: booking.legs[1] ? booking.legs[1].selected[index] : ""
   }));
   const message = [
-    "Hello Premier Airlines, I would like to confirm my booking.",
+    "Hello Enacoach, I would like to confirm my bus booking.",
     "",
     `Journey: ${booking.tripType === "round-trip" ? "Round trip" : "One way"}`,
     ...booking.legs.map((leg, index) =>
