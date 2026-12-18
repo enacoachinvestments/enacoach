@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enacoach - Travel with Comfort</title>
+  <meta name="description" content="Plan your flight and book your seats with Enacoach.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Enacoach home">
+      <img class="brand-logo" src="assets/enacoach_logo.png" alt="Enacoach">
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="active" href="#">Home</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#why-us">About us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="language" type="button" aria-label="Choose language">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        EN
+      </button>
+      <button class="account-btn" type="button">Sign in</button>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Travel better across Kenya</p>
+        <h1>Wherever life takes you,<br><span>travel comfortably.</span></h1>
+
+        <div class="booking-card">
+          <div class="trip-type" role="radiogroup" aria-label="Trip type">
+            <label><input type="radio" name="trip" value="one-way" checked><span>One Way</span></label>
+            <label><input type="radio" name="trip" value="round-trip"><span>Round Trip</span></label>
+          </div>
+
+          <div class="booking-fields">
+            <label class="field">
+              <span>From</span>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-12a6 6 0 1 0-12 0c0 6.8 6 12 6 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                <select id="from" aria-label="Departure location">
+                  <option value="">Select location</option>
+                  <option>Nairobi</option>
+                  <option>Mombasa</option>
+                  <option>Kisumu</option>
+                  <option>Nakuru</option>
+                  <option>Eldoret</option>
+                </select>
+              </div>
+            </label>
+            <button class="swap-btn" type="button" aria-label="Swap locations">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-3 3 3 3M5 10h14M16 17l3-3-3-3M19 14H5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <label class="field">
+              <span>To</span>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-12a6 6 0 1 0-12 0c0 6.8 6 12 6 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                <select id="to" aria-label="Destination location">
+                  <option value="">Select location</option>
+                  <option>Nairobi</option>
+                  <option>Mombasa</option>
+                  <option>Kisumu</option>
+                  <option>Nakuru</option>
+                  <option>Eldoret</option>
+                </select>
+              </div>
+            </label>
+            <label class="field date-field">
+              <span>Departure Date</span>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                <input id="travel-date" type="date" aria-label="Travel date">
+              </div>
+            </label>
+            <label class="field return-date-field" hidden>
+              <span>Return Date</span>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                <input id="return-date" type="date" aria-label="Return date">
+              </div>
+            </label>
+            <label class="field passenger-field">
+              <span>Passengers</span>
+              <div class="input-wrap">
+                <select id="passengers" aria-label="Number of passengers">
+                  <option value="1">1 passenger</option>
+                  <option value="2">2 passengers</option>
+                  <option value="3">3 passengers</option>
+                  <option value="4">4 passengers</option>
+                  <option value="5">5 passengers</option>
+                  <option value="6">6 passengers</option>
+                </select>
+              </div>
+            </label>
+            <button class="search-btn" type="button">Find Flights
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </div>
+          <p class="booking-message" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-flow" id="booking-flow" hidden>
+      <div class="booking-flow-inner">
+        <div class="booking-progress" aria-label="Booking steps">
+          <span class="current">1. Choose seats</span><span>2. Passenger details</span><span>3. Confirm</span>
+        </div>
+        <div id="seat-step"></div>
+        <div id="details-step" hidden></div>
+      </div>
+    </section>
+
+    <aside class="cookie-banner" role="region" aria-label="Cookie notice">
+      <p>This website uses cookies to ensure you get the best experience on our website. <a href="#">Learn more</a></p>
+      <button type="button">Got it!</button>
+      <button class="cookie-chat" type="button" aria-label="Open chat">•••</button>
+    </aside>
+
+    <section class="amenities section" id="amenities">
+      <div class="section-heading">
+        <p>Comfort in every journey</p>
+        <h2>Amenities</h2>
+      </div>
+      <div class="amenity-grid">
+        <article class="amenity-card">
+          <div class="amenity-icon"><img src="assets/wi-fi.png" alt="Free Wi-Fi"></div>
+          <h3>Free Wi-Fi</h3>
+          <p>Stay connected throughout your journey.</p>
+        </article>
+        <article class="amenity-card">
+          <div class="amenity-icon"><img src="assets/power.png" alt="Power Outlets"></div>
+          <h3>Power Outlets</h3>
+          <p>Charge your devices while you travel.</p>
+        </article>
+        <article class="amenity-card">
+          <div class="amenity-icon"><img src="assets/seats.png" alt="Extra Legroom"></div>
+          <h3>Extra Legroom</h3>
+          <p>More space to sit back and relax.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="why-us section" id="why-us">
+      <div class="why-image">
+        <img src="assets/gallery-4.webp" alt="Enacoach bus on the road">
+        <div class="experience-badge"><strong>25+</strong><span>Years of<br>experience</span></div>
+      </div>
+      <div class="why-content">
+        <div class="section-heading left">
+          <p>Why choose us</p>
+          <h2>Travel made<br>simple and safe</h2>
+        </div>
+        <div class="feature-list">
+          <article>
+            <span class="feature-number">01</span>
+            <div class="feature-with-logo"><img src="assets/mpesa.webp" alt="M-Pesa"><div><h3>Lipa na M-Pesa</h3><p>Book and pay securely online in just a few clicks.</p></div></div>
+          </article>
+          <article>
+            <span class="feature-number">02</span>
+            <div class="feature-with-logo"><img src="assets/thumbs.webp" alt="Comfort"><div><h3>Comfort</h3><p>Modern coaches with spacious seats and thoughtful amenities.</p></div></div>
+          </article>
+          <article>
+            <span class="feature-number">03</span>
+            <div class="feature-with-logo"><img src="assets/ticket.webp" alt="Full Amenities"><div><h3>Full Amenities</h3><p>Our team is ready to help you from booking to arrival.</p></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo section">
+      <div class="promo-card">
+        <div class="promo-copy">
+          <p>Exclusive offers</p>
+          <h2>Get 10% off your<br>next journey</h2>
+          <button type="button">View offers</button>
+        </div>
+        <div class="promo-bus">
+          <img src="assets/gallery-7.webp" alt="Enacoach promotional bus">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#">
+          <img class="brand-logo" src="assets/enacoach_logo.png" alt="Enacoach">
+        </a>
+        <p>Comfortable journeys, memorable destinations.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Company</h3>
+        <a href="#">About us</a>
+        <a href="#">Routes</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-links">
+        <h3>Support</h3>
+        <a href="#">Help center</a>
+        <a href="#">Print ticket</a>
+        <a href="#">Contact us</a>
+      </div>
+      <div class="footer-contact">
+        <h3>Get in touch</h3>
+        <a href="tel:+254700000000">+254 700 000 000</a>
+        <a href="mailto:hello@example.co.ke">hello@example.co.ke</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Enacoach. All rights reserved.</p>
+      <div><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="active" href="#"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Home</span></a>
+    <a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Ticket</span></a>
+    <a href="#contact"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1.1-1.3 1.9M12 16.5v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Help</span></a>
+    <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c.7-4.2 3.3-6 8-6s7.3 1.8 8 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Account</span></a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
