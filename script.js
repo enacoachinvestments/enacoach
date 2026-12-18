@@ -1,6 +1,8 @@
 const dateInput = document.querySelector("#travel-date");
 const returnDateInput = document.querySelector("#return-date");
 const returnDateField = document.querySelector(".return-date-field");
+const fromSelect = document.querySelector("#from");
+const toSelect = document.querySelector("#to");
 const bookingMessage = document.querySelector(".booking-message");
 const bookingFlow = document.querySelector("#booking-flow");
 const seatStep = document.querySelector("#seat-step");
@@ -8,6 +10,28 @@ const detailsStep = document.querySelector("#details-step");
 const progressSteps = [...document.querySelectorAll(".booking-progress span")];
 const passengerInput = document.querySelector("#passengers");
 const WHATSAPP_NUMBER = "254752086744";
+const nairobiStops = [
+  "Busia",
+  "Sirare",
+  "Sori",
+  "Bondo Usenge",
+  "Kehancha",
+  "Mbita",
+  "Port Victoria",
+  "Maseno Nyadorera",
+  "Nyamira Kendubay",
+  "Bondo Siaya",
+  "Maseno Busia",
+  "Luanda Kotieno",
+  "Oyugis Kendubay",
+  "Nyadorera",
+  "Kisumu",
+  "Migori",
+  "Homa Bay",
+  "Kapsabet Mumias",
+  "Nambale Busia"
+];
+const locations = [...new Set(["Nairobi", "Mombasa", "Kisumu", "Nakuru", "Eldoret", ...nairobiStops])];
 const baseFares = {
   "Eldoret|Kisumu": 6500,
   "Eldoret|Mombasa": 11500,
@@ -20,6 +44,12 @@ const baseFares = {
   "Mombasa|Nakuru": 9500,
   "Nairobi|Nakuru": 4500
 };
+const officialFareRoutes = new Set();
+nairobiStops.forEach((stop) => {
+  const key = [stop, "Nairobi"].sort().join("|");
+  baseFares[key] = 2000;
+  officialFareRoutes.add(key);
+});
 const booking = {
   tripType: "one-way",
   from: "",
@@ -28,6 +58,7 @@ const booking = {
   returnDate: "",
   passengers: 1,
   fare: 0,
+  fareIsOfficial: false,
   legs: []
 };
 
@@ -51,8 +82,28 @@ function tripType() {
 }
 
 function routeFare(from, to) {
-  const key = [from, to].sort().join("|");
+  const key = routeKey(from, to);
   return baseFares[key];
+}
+
+function routeKey(from, to) {
+  return [from, to].sort().join("|");
+}
+
+function setSelectOptions(select, options, placeholder) {
+  select.replaceChildren(new Option(placeholder, ""));
+  options.forEach((option) => select.add(new Option(option, option)));
+}
+
+function updateDestinationOptions() {
+  const selectedDestination = toSelect.value;
+  const origin = fromSelect.value;
+  const destinations = origin
+    ? locations.filter((destination) => destination !== origin && routeFare(origin, destination) !== undefined)
+    : [];
+  setSelectOptions(toSelect, destinations, "Select location");
+  toSelect.disabled = !origin;
+  if (destinations.includes(selectedDestination)) toSelect.value = selectedDestination;
 }
 
 function money(amount) {
@@ -104,11 +155,15 @@ function getSeatCount() {
 }
 
 function renderSeats() {
+  const availabilityNotice = booking.fareIsOfficial
+    ? "Seat availability is randomized for this demo; this route's fare uses the supplied rate."
+    : "Seat availability and fares are sample estimates until live bus data and official prices are connected.";
+  const fareLabel = booking.fareIsOfficial ? "Fare" : "Sample fare";
   seatStep.innerHTML = `
     <div class="flow-heading">
       <p class="flow-eyebrow">Step 1 of 3</p>
       <h2>Choose your seats</h2>
-      <p>Select ${booking.passengers} seat${booking.passengers === 1 ? "" : "s"} for each journey. Seat availability and fares are sample estimates until live bus data and official prices are connected.</p>
+      <p>Select ${booking.passengers} seat${booking.passengers === 1 ? "" : "s"} for each journey. ${availabilityNotice}</p>
     </div>
     <div class="seat-leg-tabs" role="tablist" aria-label="Journey">
       ${booking.legs.map((leg, index) => `
@@ -120,7 +175,7 @@ function renderSeats() {
     <div class="seat-layout"></div>
     <div class="seat-footer">
       <p class="seat-selection-status" role="status"></p>
-      <p class="seat-fare">Sample fare per passenger: <strong>${money(booking.fare)}</strong></p>
+      <p class="seat-fare">${fareLabel} per passenger: <strong>${money(booking.fare)}</strong></p>
       <button class="primary-action confirm-seats" type="button">Confirm seats</button>
     </div>`;
   const tabs = [...seatStep.querySelectorAll(".seat-leg-tab")];
@@ -220,7 +275,7 @@ function renderPassengerDetails() {
           <div><span>Date</span><strong>${displayDate(leg.date)}</strong></div>
           <div><span>Seats</span><strong>${leg.selected.join(", ")}</strong></div>
         </div>`).join("")}
-      <div class="summary-total"><span>Sample estimate · ${booking.passengers} passenger${booking.passengers === 1 ? "" : "s"} · ${money(booking.fare)} per passenger${booking.legs.length > 1 ? " per leg" : ""}</span><strong>${money(tripFare)}</strong></div>
+      <div class="summary-total"><span>${booking.fareIsOfficial ? "Route fare" : "Sample estimate"} · ${booking.passengers} passenger${booking.passengers === 1 ? "" : "s"} · ${money(booking.fare)} per passenger${booking.legs.length > 1 ? " per leg" : ""}</span><strong>${money(tripFare)}</strong></div>
     </section>
     <form class="passenger-form">
       <div class="passenger-forms">
@@ -271,7 +326,7 @@ function confirmBooking(formData) {
     ...booking.legs.map((leg, index) =>
       `${index === 0 ? "Departure" : "Return"}: ${leg.from} to ${leg.to} on ${displayDate(leg.date)}`
     ),
-    `Sample fare estimate per passenger, per leg: ${money(booking.fare)}`,
+    `${booking.fareIsOfficial ? "Fare" : "Sample fare estimate"} per passenger, per leg: ${money(booking.fare)}`,
     `Passengers: ${booking.passengers}`,
     `Total: ${money(booking.fare * booking.passengers * booking.legs.length)}`,
     `Seats: ${booking.legs.map((leg, index) => `${index === 0 ? "Departure" : "Return"} (${leg.selected.join(", ")})`).join("; ")}`,
@@ -287,7 +342,9 @@ function confirmBooking(formData) {
       `   Special request: ${passenger.request || "None"}`
     ]),
     "",
-    "Seat availability and fares are estimates; please confirm availability and final pricing.",
+    booking.fareIsOfficial
+      ? "Seat availability is randomized for this demo; please confirm the seats."
+      : "Seat availability and fares are estimates; please confirm availability and final pricing.",
     "Please help me complete this booking."
   ].join("\n");
 
@@ -300,6 +357,10 @@ function confirmBooking(formData) {
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
 }
 
+setSelectOptions(fromSelect, locations, "Select location");
+fromSelect.addEventListener("change", updateDestinationOptions);
+updateDestinationOptions();
+
 dateInput.min = formatDate(new Date());
 const tomorrow = new Date();
 tomorrow.setDate(tomorrow.getDate() + 1);
@@ -311,14 +372,17 @@ document.querySelectorAll('input[name="trip"]').forEach((input) => {
 });
 
 document.querySelector(".swap-btn").addEventListener("click", () => {
-  const from = document.querySelector("#from");
-  const to = document.querySelector("#to");
-  [from.value, to.value] = [to.value, from.value];
+  const oldFrom = fromSelect.value;
+  const oldTo = toSelect.value;
+  if (!oldFrom || !oldTo) return;
+  fromSelect.value = oldTo;
+  updateDestinationOptions();
+  if ([...toSelect.options].some((option) => option.value === oldFrom)) toSelect.value = oldFrom;
 });
 
 document.querySelector(".search-btn").addEventListener("click", () => {
-  const from = document.querySelector("#from").value;
-  const to = document.querySelector("#to").value;
+  const from = fromSelect.value;
+  const to = toSelect.value;
   const departure = dateInput.value;
   const roundTrip = tripType() === "round-trip";
 
@@ -338,6 +402,11 @@ document.querySelector(".search-btn").addEventListener("click", () => {
     bookingMessage.textContent = "Return date must be after the departure date.";
     return;
   }
+  const fare = routeFare(from, to);
+  if (fare === undefined) {
+    bookingMessage.textContent = "That route is not currently listed. Please choose another route.";
+    return;
+  }
 
   booking.tripType = roundTrip ? "round-trip" : "one-way";
   booking.from = from;
@@ -345,7 +414,8 @@ document.querySelector(".search-btn").addEventListener("click", () => {
   booking.departure = departure;
   booking.returnDate = roundTrip ? returnDateInput.value : "";
   booking.passengers = Number(passengerInput.value);
-  booking.fare = routeFare(from, to);
+  booking.fare = fare;
+  booking.fareIsOfficial = officialFareRoutes.has(routeKey(from, to));
   booking.legs = [makeLeg(from, to, departure)];
   if (roundTrip) booking.legs.push(makeLeg(to, from, returnDateInput.value));
   bookingMessage.textContent = "";
