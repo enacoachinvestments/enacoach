@@ -331,7 +331,6 @@ function confirmBooking(formData) {
     `Email: ${bookingContact.email}`,
     `Special request: ${bookingContact.request || "None"}`,
     "",
-    "Seat availability is randomized for this demo; please confirm the seats.",
     "Please help me complete this booking."
   ].join("\n");
 
