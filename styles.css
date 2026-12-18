@@ -460,8 +460,9 @@ footer { background: #f7f7fa; }
   .account-btn { display: none; }
   .menu-btn { width: 34px; height: 34px; padding: 7px; }
   .hero { height: auto; min-height: 350px; background: #fff; align-items: flex-start; overflow: visible; }
-  .hero-bg, .hero-shade { display: none; }
-  .hero-content { width: 100%; padding: 22px 16px 14px; }
+  .hero-bg { display: block; inset: 0 0 auto; height: 145px; transform: none; background-position: center 57%; }
+  .hero-shade { display: block; inset: 0 0 auto; height: 145px; background: linear-gradient(0deg, rgba(18, 20, 73, .25), rgba(18, 20, 73, .05)); }
+  .hero-content { width: 100%; padding: 160px 16px 14px; }
   .eyebrow { display: none; }
   .hero h1 { display: none; }
   .booking-card { max-width: none; padding: 0; border-radius: 8px; box-shadow: none; }
