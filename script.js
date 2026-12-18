@@ -265,7 +265,7 @@ function confirmBooking(formData) {
     returnSeat: booking.legs[1] ? booking.legs[1].selected[index] : ""
   }));
   const message = [
-    "Hello Enacoach, I would like to confirm my bus booking.",
+    "Hello Ena Coach, I would like to confirm my bus booking.",
     "",
     `Journey: ${booking.tripType === "round-trip" ? "Round trip" : "One way"}`,
     ...booking.legs.map((leg, index) =>
