@@ -34,11 +34,18 @@ const nairobiStops = [
   "Kapsabet Mumias",
   "Nambale Busia"
 ];
-const locations = [...new Set(["Nairobi", ...nairobiStops])];
+const namedRoutes = ["Bumala", "Kakamega", "Mombasa"];
+const locations = [...new Set(["Nairobi", ...nairobiStops, ...namedRoutes])];
 const baseFares = {};
 nairobiStops.forEach((stop) => {
   const key = [stop, "Nairobi"].sort().join("|");
   baseFares[key] = 2000;
+});
+namedRoutes.forEach((stop) => {
+  baseFares[[stop, "Nairobi"].sort().join("|")] = 2000;
+  if (stop !== "Mombasa") {
+    baseFares[[stop, "Mombasa"].sort().join("|")] = 3000;
+  }
 });
 const booking = {
   tripType: "one-way",
